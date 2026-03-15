@@ -1,0 +1,27 @@
+From 1b1644366daf56a42121d1989e9f2bc3eaeb91e5 Mon Sep 17 00:00:00 2001
+From: kririae <kriaeth@outlook.com>
+Date: Sat, 2 Nov 2024 13:03:26 +0800
+Subject: [PATCH] .
+
+---
+ common/CMakeLists.txt | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/common/CMakeLists.txt b/common/CMakeLists.txt
+index 0e640fd..b505419 100644
+--- a/common/CMakeLists.txt
++++ b/common/CMakeLists.txt
+@@ -185,6 +185,11 @@ set(RESOURCES meshlab-common.qrc)
+ set(TARGET_TYPE SHARED)
+ add_library(meshlab-common ${TARGET_TYPE} ${SOURCES} ${HEADERS} ${RESOURCES})
+ 
++if(NOT WIN32 AND NOT APPLE)
++  target_compile_definitions(
++    meshlab-common PRIVATE MESHLAB_LIB_INSTALL_DIR="${MESHLAB_LIB_INSTALL_DIR}")
++endif()
++
+ target_compile_definitions(meshlab-common
+ 	PUBLIC
+ 		MESHLAB_VERSION=${MESHLAB_VERSION}
+-- 
+2.45.2
