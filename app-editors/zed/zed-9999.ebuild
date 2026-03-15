@@ -6,7 +6,7 @@ EAPI=8
 LLVM_COMPAT=( 21 )
 RUST_MIN_VER="1.92.0"
 RUST_NEEDS_LLVM=1
-WEBRTC_COMMIT="b99fd2c-6"
+WEBRTC_COMMIT="0001d84-2"
 
 inherit cargo check-reqs desktop flag-o-matic git-r3 llvm-r1 toolchain-funcs xdg
 
@@ -82,6 +82,7 @@ BDEPEND="
 QA_FLAGS_IGNORED="usr/bin/zedit"
 
 src_unpack() {
+	unpack ${A}
 	git-r3_src_unpack
 	cargo_live_src_unpack
 }
